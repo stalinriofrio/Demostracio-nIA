@@ -20,7 +20,7 @@
     total: document.getElementById('summary-total'),
   };
 
-  const FIELD_NAMES = ['planId', 'quantity', 'discountCode', 'name', 'email', 'document'];
+  const FIELD_NAMES = ['planId', 'quantity', 'discountCode', 'name', 'email', 'phone', 'document'];
 
   const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
@@ -32,6 +32,7 @@
       discountCode: (data.get('discountCode') || '').trim(),
       name: (data.get('name') || '').trim(),
       email: (data.get('email') || '').trim(),
+      phone: (data.get('phone') || '').trim(),
       document: (data.get('document') || '').trim(),
     };
   }
@@ -113,6 +114,7 @@
       customer: {
         name: values.name,
         email: values.email,
+        phone: values.phone,
         document: values.document,
       },
     };
