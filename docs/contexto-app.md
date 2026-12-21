@@ -69,7 +69,8 @@ Se ejecutan al pulsar **Confirmar solicitud**. Si hay errores, no se llama a la 
 | Código de descuento | Vacío o válido | "El código de descuento no es válido." |
 | Nombre | Obligatorio (sin contar espacios) | "El nombre es obligatorio." |
 | Correo | Obligatorio; formato `texto@texto.texto` sin espacios | "El correo es obligatorio." / "El correo no tiene un formato válido." |
-| Teléfono | Obligatorio; exactamente 10 dígitos numéricos (sin espacios ni guiones) | "El teléfono es obligatorio." / "El teléfono debe tener exactamente 10 dígitos numéricos." |
+| Prefijo de país | Obligatorio; debe existir en el catálogo (Ecuador +593 por defecto, Colombia +57, México +52, Perú +51, Estados Unidos +1, España +34) | "Selecciona un prefijo de país válido." |
+| Teléfono | Obligatorio; solo dígitos, sin espacios ni guiones. Longitud según país: 10 dígitos (Ecuador, Colombia, México, Estados Unidos) o 9 (Perú, España) | "El teléfono es obligatorio." / "El teléfono debe tener exactamente N dígitos numéricos." (N según país) |
 | Documento | Obligatorio; entre 5 y 20 caracteres alfanuméricos (letras y números, sin guiones ni espacios) | "El documento es obligatorio." / "El documento debe tener entre 5 y 20 letras o números." |
 
 Mensaje general de validación: "Revisa los campos marcados antes de continuar."

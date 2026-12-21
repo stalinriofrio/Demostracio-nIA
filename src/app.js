@@ -4,11 +4,20 @@
 (function () {
   'use strict';
 
-  const { PLANS, getDiscountRate, calculateSummary, validateOrder, IVA_RATE } = window.BusinessRules;
+  const {
+    PLANS,
+    PHONE_COUNTRIES,
+    DEFAULT_PHONE_COUNTRY_CODE,
+    getDiscountRate,
+    calculateSummary,
+    validateOrder,
+    IVA_RATE,
+  } = window.BusinessRules;
   const { submitOrder, NetworkError } = window.ApiMock;
 
   const form = document.getElementById('checkout-form');
   const planSelect = document.getElementById('plan');
+  const phoneCountrySelect = document.getElementById('phoneCountry');
   const submitBtn = document.getElementById('submit-btn');
   const messageEl = document.getElementById('message');
   const discountHint = document.getElementById('discount-hint');
@@ -20,7 +29,7 @@
     total: document.getElementById('summary-total'),
   };
 
-  const FIELD_NAMES = ['planId', 'quantity', 'discountCode', 'name', 'email', 'phone', 'document'];
+  const FIELD_NAMES = ['planId', 'quantity', 'discountCode', 'name', 'email', 'phoneCountryCode', 'phone', 'document'];
 
   const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
@@ -32,6 +41,7 @@
       discountCode: (data.get('discountCode') || '').trim(),
       name: (data.get('name') || '').trim(),
       email: (data.get('email') || '').trim(),
+      phoneCountryCode: data.get('phoneCountryCode') || '',
       phone: (data.get('phone') || '').trim(),
       document: (data.get('document') || '').trim(),
     };
@@ -43,6 +53,18 @@
       option.value = plan.id;
       option.textContent = `${plan.name} (${currency.format(plan.price)})`;
       planSelect.appendChild(option);
+    });
+  }
+
+  function populatePhoneCountries() {
+    PHONE_COUNTRIES.forEach((country) => {
+      const option = document.createElement('option');
+      const isDefault = country.code === DEFAULT_PHONE_COUNTRY_CODE;
+      option.value = country.code;
+      option.textContent = `${country.name} (${country.dialCode})`;
+      option.defaultSelected = isDefault;
+      option.selected = isDefault;
+      phoneCountrySelect.appendChild(option);
     });
   }
 
@@ -114,6 +136,7 @@
       customer: {
         name: values.name,
         email: values.email,
+        phoneCountryCode: values.phoneCountryCode,
         phone: values.phone,
         document: values.document,
       },
@@ -140,6 +163,7 @@
 
   function init() {
     populatePlans();
+    populatePhoneCountries();
     form.addEventListener('input', () => {
       renderSummary();
     });
