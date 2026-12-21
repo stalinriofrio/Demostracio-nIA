@@ -24,6 +24,7 @@
 
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const DOCUMENT_REGEX = /^[A-Za-z0-9]{5,20}$/;
+  const PHONE_REGEX = /^\d{10}$/;
 
   /** Redondea a 2 decimales (centavos). */
   function round2(value) {
@@ -111,6 +112,13 @@
       errors.email = 'El correo es obligatorio.';
     } else if (!EMAIL_REGEX.test(email)) {
       errors.email = 'El correo no tiene un formato válido.';
+    }
+
+    const phone = typeof form.phone === 'string' ? form.phone.trim() : '';
+    if (phone === '') {
+      errors.phone = 'El teléfono es obligatorio.';
+    } else if (!PHONE_REGEX.test(phone)) {
+      errors.phone = 'El teléfono debe tener exactamente 10 dígitos numéricos.';
     }
 
     const document = typeof form.document === 'string' ? form.document.trim() : '';
