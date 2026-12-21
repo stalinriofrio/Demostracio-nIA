@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Checkout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Mini-Checkout</h1>
+      <p class="subtitle">Solicita tu plan en unos pasos.</p>
+    </header>
+
+    <div class="layout">
+      <form id="checkout-form" class="card" novalidate>
+        <fieldset>
+          <legend>Producto</legend>
+
+          <div class="field">
+            <label for="plan">Plan</label>
+            <select id="plan" name="planId">
+              <option value="">Selecciona un plan</option>
+            </select>
+            <small class="field-error" data-error-for="planId"></small>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Cantidad</label>
+            <input id="quantity" name="quantity" type="number" min="1" step="1" value="1">
+            <small class="field-error" data-error-for="quantity"></small>
+          </div>
+
+          <div class="field">
+            <label for="discountCode">Código de descuento <span class="optional">(opcional)</span></label>
+            <input id="discountCode" name="discountCode" type="text" autocomplete="off" placeholder="Ej. DESC10">
+            <small class="field-error" data-error-for="discountCode"></small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Datos del cliente</legend>
+
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" autocomplete="name">
+            <small class="field-error" data-error-for="name"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label for="document">Documento</label>
+            <input id="document" name="document" type="text" autocomplete="off">
+            <small class="field-error" data-error-for="document"></small>
+          </div>
+        </fieldset>
+
+        <button type="submit" id="submit-btn" class="btn-primary">Confirmar solicitud</button>
+
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+      </form>
+
+      <aside class="card summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Resumen</h2>
+        <dl>
+          <div class="summary-row">
+            <dt>Subtotal</dt>
+            <dd id="summary-subtotal">$0.00</dd>
+          </div>
+          <div class="summary-row">
+            <dt>Descuento</dt>
+            <dd id="summary-discount">$0.00</dd>
+          </div>
+          <div class="summary-row">
+            <dt>IVA (15 %)</dt>
+            <dd id="summary-iva">$0.00</dd>
+          </div>
+          <div class="summary-row total">
+            <dt>Total</dt>
+            <dd id="summary-total">$0.00</dd>
+          </div>
+        </dl>
+        <p id="discount-hint" class="hint"></p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="business-rules.js"></script>
+  <script src="api-mock.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
