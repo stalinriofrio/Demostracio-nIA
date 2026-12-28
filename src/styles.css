@@ -111,6 +111,12 @@ select[aria-invalid="true"] {
   border-color: var(--error);
 }
 
+.phone-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 2fr;
+  gap: 8px;
+}
+
 .field-error {
   color: var(--error);
   min-height: 1em;

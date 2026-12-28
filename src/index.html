@@ -56,7 +56,11 @@
 
           <div class="field">
             <label for="phone">Teléfono</label>
-            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10">
+            <div class="phone-row">
+              <select id="phoneCountry" name="phoneCountryCode" aria-label="Prefijo del país"></select>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10">
+            </div>
+            <small class="field-error" data-error-for="phoneCountryCode"></small>
             <small class="field-error" data-error-for="phone"></small>
           </div>
 
