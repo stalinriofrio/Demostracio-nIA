@@ -1,0 +1,19 @@
+name: Spectra QA
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  spectra:
+    uses: stalinriofrio/ecosistema-ia-spectraqa/.github/workflows/spectra-reusable.yml@main
+    with:
+      pr: ${{ github.event.pull_request.number }}
+    secrets:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_PROVIDER: ${{ secrets.LLM_PROVIDER }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
